@@ -5,7 +5,8 @@
  * - Success: anime-wow-sound-effect.wav
  * - Failure: fahhh-pump-sound.wav
  *
- * Cross-platform: PowerShell on Windows, afplay on macOS, aplay on Linux.
+ * Cross-platform: PowerShell on Windows, afplay on macOS, pw-play on Linux.
+ * Missing players (e.g. headless servers without pipewire) are ignored.
  * Configure via /sound-settings command.
  */
 
@@ -74,6 +75,8 @@ function playSound(filePath: string): void {
   }
 
   if (child) {
+    // Ignore spawn failures (e.g. pw-play missing on headless Linux servers)
+    child.on("error", () => {});
     child.unref();
   }
 }
