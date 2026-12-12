@@ -1,9 +1,10 @@
 /**
  * Sound Notifier Extension
  *
- * Plays a sound when the agent completes or fails a task.
+ * Plays a sound when the agent completes or fails a task, or asks the user a question.
  * - Success: anime-wow-sound-effect.wav
  * - Failure: fahhh-pump-sound.wav
+ * - Question (ask_user tool): kbc-question.wav
  *
  * Cross-platform: PowerShell on Windows, afplay on macOS, pw-play on Linux.
  * Missing players (e.g. headless servers without pipewire) are ignored.
@@ -28,15 +29,18 @@ import { appendFileSync, existsSync } from "node:fs";
 const SOUNDS_DIR = path.join(homedir(), ".pi", "agent", "sounds");
 const SUCCESS_SOUND = path.join(SOUNDS_DIR, "anime-wow-sound-effect.wav");
 const FAILURE_SOUND = path.join(SOUNDS_DIR, "fahhh-pump-sound.wav");
+const QUESTION_SOUND = path.join(SOUNDS_DIR, "kbc-question.wav");
 
 interface SoundSettings {
   successEnabled: boolean;
   failureEnabled: boolean;
+  questionEnabled: boolean;
 }
 
 const DEFAULT_SETTINGS: SoundSettings = {
   successEnabled: true,
   failureEnabled: true,
+  questionEnabled: true,
 };
 
 function playSound(filePath: string): void {
@@ -110,6 +114,7 @@ export default function (pi: ExtensionAPI) {
       settings = {
         successEnabled: saved.successEnabled ?? DEFAULT_SETTINGS.successEnabled,
         failureEnabled: saved.failureEnabled ?? DEFAULT_SETTINGS.failureEnabled,
+        questionEnabled: saved.questionEnabled ?? DEFAULT_SETTINGS.questionEnabled,
       };
     } else {
       settings = { ...DEFAULT_SETTINGS };
@@ -136,6 +141,17 @@ export default function (pi: ExtensionAPI) {
         playSound(FAILURE_SOUND);
       } else if (!hadAgentError && settings.successEnabled) {
         playSound(SUCCESS_SOUND);
+      }
+    } catch {
+      // Silently ignore sound playback errors
+    }
+  });
+
+  // Play sound when the agent asks the user a question
+  pi.on("tool_call", async (event) => {
+    try {
+      if (event.toolName === "ask_user" && settings.questionEnabled) {
+        playSound(QUESTION_SOUND);
       }
     } catch {
       // Silently ignore sound playback errors
@@ -170,6 +186,12 @@ export default function (pi: ExtensionAPI) {
             currentValue: settings.failureEnabled ? "enabled" : "disabled",
             values: ["enabled", "disabled"],
           },
+          {
+            id: "questionEnabled",
+            label: "Question sound (kbc question)",
+            currentValue: settings.questionEnabled ? "enabled" : "disabled",
+            values: ["enabled", "disabled"],
+          },
         ];
 
         const container = new Container();
@@ -195,6 +217,8 @@ export default function (pi: ExtensionAPI) {
               settings.successEnabled = enabled;
             } else if (id === "failureEnabled") {
               settings.failureEnabled = enabled;
+            } else if (id === "questionEnabled") {
+              settings.questionEnabled = enabled;
             }
             persistSettings();
           },
