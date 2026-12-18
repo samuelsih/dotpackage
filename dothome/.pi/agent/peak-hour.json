@@ -1,0 +1,58 @@
+{
+  "rules": [
+    {
+      "provider": "deepseek",
+      "models": ["deepseek-flash"],
+      "timezone": "UTC",
+      "windows": [
+        {
+          "days": ["mon", "tue", "wed", "thu", "fri"],
+          "times": [["00:00", "01:00"], ["04:00", "06:00"], ["10:00", "24:00"]],
+          "rates": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.003,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "days": ["sat", "sun"],
+          "times": [["00:00", "24:00"]],
+          "rates": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.003,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "models": ["deepseek-v4-pro"],
+      "timezone": "UTC",
+      "windows": [
+        {
+          "days": ["mon", "tue", "wed", "thu", "fri"],
+          "times": [["00:00", "01:00"], ["04:00", "06:00"], ["10:00", "24:00"]],
+          "rates": {
+            "input": 0.66,
+            "output": 1.98,
+            "cacheRead": 0.022,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "days": ["sat", "sun"],
+          "times": [["00:00", "24:00"]],
+          "rates": {
+            "input": 0.66,
+            "output": 1.98,
+            "cacheRead": 0.022,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  ]
+}
