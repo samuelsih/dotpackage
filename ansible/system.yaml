@@ -16,13 +16,25 @@
       ansible.builtin.import_tasks: pre_tasks/setup_ssh.yaml
 
   roles:
-    - packages
-    - fonts
-    - zsh
-    - starship
-    - taskfile
-    - uv
-    - volta
-    - mise
-    - golang
-    - ly
+    - role: packages
+      tags: [packages]
+    - role: fonts
+      tags: [fonts]
+    - role: zsh
+      tags: [zsh]
+    - role: starship
+      tags: [starship]
+    - role: taskfile
+      tags: [taskfile]
+    - role: uv
+      tags: [uv]
+    - role: volta
+      tags: [volta]
+    - role: mise
+      tags: [mise]
+    - role: golang
+      tags: [golang]
+    - role: odin
+      tags: [odin]
+    - role: ly
+      tags: [ly]

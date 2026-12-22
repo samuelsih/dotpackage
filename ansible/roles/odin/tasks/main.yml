@@ -1,0 +1,51 @@
+---
+- name: Check for distribution specific configs
+  ansible.builtin.stat:
+    path: "{{ role_path }}/tasks/{{ distro_name }}.yml"
+  register: odin_distro_config
+
+- name: Run tasks for distribution specific configs
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/{{ distro_name }}.yml"
+  when: odin_distro_config.stat.exists
+
+- name: Clone Odin repository
+  become: true
+  ansible.builtin.git:
+    repo: "{{ odin_repo_url }}"
+    dest: "{{ odin_install_dir }}"
+    version: "{{ odin_version }}"
+    update: true
+  register: odin_repo
+
+- name: Install git lfs hooks in Odin repository
+  become: true
+  ansible.builtin.command:
+    cmd: git lfs install --local
+    chdir: "{{ odin_install_dir }}"
+  changed_when: false
+
+- name: Pull Odin git lfs objects
+  become: true
+  ansible.builtin.command:
+    cmd: git lfs pull
+    chdir: "{{ odin_install_dir }}"
+  changed_when: false
+
+- name: Check for Odin binary
+  ansible.builtin.stat:
+    path: "{{ odin_install_dir }}/odin"
+  register: odin_binary_stat
+
+- name: Build Odin
+  become: true
+  ansible.builtin.command:
+    cmd: make release-native
+    chdir: "{{ odin_install_dir }}"
+  when: odin_repo.changed or not odin_binary_stat.stat.exists
+
+- name: Link Odin binary
+  become: true
+  ansible.builtin.file:
+    src: "{{ odin_install_dir }}/odin"
+    dest: "{{ odin_binary }}"
+    state: link

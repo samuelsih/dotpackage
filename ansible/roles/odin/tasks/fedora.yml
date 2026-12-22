@@ -1,0 +1,12 @@
+---
+- name: Install Odin dependencies
+  become: true
+  ansible.builtin.dnf:
+    name:
+      - mingw64-gcc-c++
+      - clang
+      - llvm-devel
+      - make
+      - git
+      - git-lfs
+    state: present

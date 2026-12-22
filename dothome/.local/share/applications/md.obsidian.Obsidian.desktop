@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Obsidian
+Exec=/home/sxavity/Applications/Obsidian.AppImage --no-sandbox --ozone-platform=wayland %U
+Icon=/home/sxavity/.local/share/icons/obsidian.png
+Terminal=false
+StartupWMClass=md.obsidian.Obsidian
+Categories=Office;
+Comment=Obsidian
+MimeType=application/pdf;text/markdown;application/x-obsidian-canvas;application/x-obsidian-base;x-scheme-handler/obsidian;

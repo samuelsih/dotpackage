@@ -1,0 +1,12 @@
+---
+- name: Install Odin dependencies
+  become: true
+  community.general.pacman:
+    name:
+      - mingw-w64-gcc
+      - clang
+      - llvm
+      - make
+      - git
+      - git-lfs
+    state: present

@@ -1,0 +1,5 @@
+---
+odin_repo_url: https://github.com/odin-lang/Odin.git
+odin_version: dev-2026-12
+odin_install_dir: /usr/local/odin
+odin_binary: /usr/local/bin/odin

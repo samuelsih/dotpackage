@@ -1,0 +1,13 @@
+---
+- name: Install Odin dependencies
+  become: true
+  ansible.builtin.apt:
+    name:
+      - g++-mingw-w64-x86-64
+      - clang
+      - llvm-dev
+      - make
+      - git
+      - git-lfs
+    state: present
+    update_cache: true
